@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: agentic-text-to-sql-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: CORS_ALLOW_ORIGINS
+        sync: false
+      - key: DEMO_MODE
+        value: "false"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: QUERY_ROW_LIMIT
+        value: "200"
+      - key: ENABLE_MATPLOTLIB_EXPORT
+        value: "false"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: OLLAMA_BASE_URL
+        sync: false
+      - key: LLM_ACCESS_TOKEN
+        sync: false
+
